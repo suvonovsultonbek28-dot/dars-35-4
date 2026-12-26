@@ -1,0 +1,189 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito Sans', sans-serif;
+    background-color: #202c37;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* Yuqoridagi ko'k chiziq */
+.top-bar {
+    height: 4px;
+    background-color: #1da1f2;
+    width: 100%;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+/* Qidiruv va Filtr paneli */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: #2b3945;
+    padding: 16px 28px;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 2px 9px rgba(0, 0, 0, 0.15);
+}
+
+.search-icon {
+    width: 18px;
+    height: 18px;
+    color: #ffffff;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 14px;
+    width: 100%;
+    font-family: inherit;
+}
+
+.search-box input::placeholder {
+    color: #cfd8dc;
+}
+
+/* Filtr Dropdown */
+.filter-dropdown {
+    position: relative;
+    width: 200px;
+}
+
+.filter-btn {
+    width: 100%;
+    background-color: #2b3945;
+    color: #ffffff;
+    border: none;
+    padding: 16px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 2px 9px rgba(0, 0, 0, 0.15);
+}
+
+.chevron-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 108%;
+    left: 0;
+    width: 100%;
+    background-color: #2b3945;
+    border-radius: 6px;
+    list-style: none;
+    padding: 12px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 10;
+    /* Ochib-yopish uchun: hover yoki focus bo'lganda ko'rinadi */
+    display: block;
+}
+
+.dropdown-menu li {
+    padding: 6px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.dropdown-menu li:hover {
+    background-color: #364756;
+}
+
+/* Kartochkalar Gridi */
+.countries-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 56px 64px;
+}
+
+.card {
+    background-color: #2b3945;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 9px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-body {
+    padding: 24px 24px 36px;
+}
+
+.card-body h2 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.card-body p {
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 6px;
+    color: #e0e6ed;
+}
+
+.card-body p strong {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Planshet va telefonlar uchun moslashuvchanlik (Responsive) */
+@media (max-width: 1100px) {
+    .countries-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+}
+
+@media (max-width: 800px) {
+    .countries-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 540px) {
+    .countries-grid {
+        grid-template-columns: 1fr;
+    }
+}
